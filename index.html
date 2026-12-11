@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ar-Rahiq al-Makhtum: Sirah Nabawiyah Interaktif</title>
+  <meta name="description" content="Aplikasi ulang kaji Sirah Nabawiyah berdasarkan kitab Ar-Rahiq al-Makhtum, dalam Bahasa Melayu.">
+  <meta name="theme-color" content="#f4ecd8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sirah Nabawiyah">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <a class="skip" href="#utama">Langkau ke kandungan</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Laman utama">
+      <img src="img/ikon.svg" alt="" width="34" height="34">
+      <span class="brand-text"><b>Ar-Rahiq al-Makhtum</b><small>Sirah Nabawiyah Interaktif</small></span>
+    </a>
+    <div class="top-actions">
+      <form class="searchbox" id="formCari" role="search">
+        <input type="search" id="inputCari" placeholder="Cari…" aria-label="Cari dalam aplikasi">
+      </form>
+      <button class="btn-pasang" id="btnPasang" data-pasang type="button" hidden title="Pasang aplikasi ini pada peranti anda"><svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg><span>Pasang Aplikasi</span></button>
+      <button class="icon-btn" id="btnTema" aria-label="Tukar mod terang/gelap" title="Mod terang/gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button>
+      <button class="icon-btn" id="btnMenu" aria-label="Buka menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+  <nav class="mainnav" id="mainnav" aria-label="Menu utama">
+    <a href="#/">Utama</a>
+    <a href="#/bab">Senarai Bab</a>
+    <a href="#/peta">Peta Besar</a>
+    <a href="#/ghazwah">Jadual Ghazwah</a>
+    <a href="#/tokoh">Direktori Tokoh</a>
+    <a href="#/salasilah">Salasilah</a>
+    <a href="#/glosari">Glosari</a>
+    <a href="#/kuiz">Kuiz Gabungan</a>
+    <a href="#/tentang">Tentang</a>
+  </nav>
+  <div class="phasebar" id="phasebar" aria-hidden="true"></div>
+  <main id="utama" tabindex="-1">
+    <div class="loading">Memuatkan kandungan…</div>
+  </main>
+  <footer class="footer">
+    <p>Berdasarkan <i>Ar-Raheeq Al-Makhtum (The Sealed Nectar)</i> karya Syeikh Safiur-Rahman al-Mubarakpuri (edisi Inggeris, Dar-us-Salam, 1996). Nombor halaman = halaman bercetak buku.</p>
+    <p class="disusun">Disusun oleh <b>Bazli Aminuddin</b> sebagai bahan ulang kaji sirah. Huraian dalam Bahasa Melayu ialah penceritaan semula, bukan terjemahan penuh.</p>
+    <p>Peta © penyumbang <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> · Semua ilustrasi dilukis sendiri (SVG). <a href="#/tentang">Kredit &amp; cara semak</a></p>
+  </footer>
+  <button class="ke-atas" id="btnKeAtas" type="button" aria-label="Kembali ke atas" title="Kembali ke atas" hidden><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M12 5l-7 7h4v7h6v-7h4z" fill="currentColor"/></svg></button>
+
+  <dialog id="dlgPasang" class="dlg-pasang" aria-labelledby="judulPasang">
+    <h2 id="judulPasang">Pasang Aplikasi Sirah</h2>
+    <p>Pasang pada skrin utama supaya boleh dibuka seperti aplikasi biasa dan dibaca <b>tanpa talian</b> (semua bab yang sudah ada akan tersimpan pada peranti). Tanda sudah baca dan skor kuiz kekal pada peranti ini.</p>
+    <div data-panduan="ios" hidden>
+      <h3>iPhone / iPad (Safari)</h3>
+      <ol>
+        <li>Buka halaman ini dalam <b>Safari</b>.</li>
+        <li>Ketik ikon <b>Kongsi</b> (petak dengan anak panah ke atas) di bahagian bawah atau atas skrin.</li>
+        <li>Tatal dan pilih <b>Tambah ke Skrin Utama</b> (<i>Add to Home Screen</i>).</li>
+        <li>Ketik <b>Tambah</b>. Ikon aplikasi akan muncul pada skrin utama.</li>
+      </ol>
+      <p class="small muted">iOS tidak memaparkan butang pemasangan automatik, jadi langkah ini perlu dibuat sendiri.</p>
+    </div>
+    <div data-panduan="lain" hidden>
+      <h3>Android, komputer dan pelayar lain</h3>
+      <ul>
+        <li><b>Chrome atau Edge (Android/komputer):</b> buka menu pelayar (⋮) dan pilih <b>Pasang aplikasi</b> atau <b>Tambah ke skrin utama</b>. Pada komputer, ikon pasang juga ada di hujung bar alamat.</li>
+        <li><b>Safari (Mac):</b> pilih <b>Fail › Tambah ke Dok</b>.</li>
+        <li><b>Firefox:</b> pemasangan tidak disokong pada sesetengah platform; anda boleh menanda halaman ini (bookmark).</li>
+      </ul>
+    </div>
+    <p style="text-align:right"><button class="btn" type="button" data-tutup-pasang>Tutup</button></p>
+  </dialog>
+
+  <script src="js/vendor/leaflet/leaflet.js"></script>
+  <script src="data/index.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
