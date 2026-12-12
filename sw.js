@@ -2,14 +2,14 @@
    Senarai fail yang dicache dibina SECARA AUTOMATIK daripada data/index.js (semua unit yang ada "fail" dan "huraian"),
    jadi tidak perlu disunting apabila kelompok baharu ditambah.
    Yang perlu dilakukan setiap kali menambah kelompok: tukar VERSI di bawah (contoh 'K6') supaya peranti memuat turun bahan baharu. */
-const VERSI = 'K5-1';
+const VERSI = 'K5-2';
 const CACHE = 'sirah-rahiq-' + VERSI;
 
 /* Fail teras (relatif kepada lokasi sw.js, jadi berfungsi dalam subfolder GitHub Pages) */
 const TERAS = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css',
-  'js/core.js', 'js/art.js', 'js/diagrams.js', 'js/maps.js', 'js/views.js', 'js/app.js', 'js/pwa.js',
+  'js/core.js', 'js/tanda.js', 'js/art.js', 'js/diagrams.js', 'js/maps.js', 'js/views.js', 'js/app.js', 'js/pwa.js',
   'js/vendor/leaflet/leaflet.js', 'js/vendor/leaflet/leaflet.css',
   'js/vendor/leaflet/images/layers.png', 'js/vendor/leaflet/images/layers-2x.png',
   'js/vendor/leaflet/images/marker-icon.png', 'js/vendor/leaflet/images/marker-icon-2x.png', 'js/vendor/leaflet/images/marker-shadow.png',

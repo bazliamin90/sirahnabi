@@ -53,3 +53,7 @@ Peta © penyumbang OpenStreetMap, dipaparkan dengan Leaflet. Fon Amiri, Nunito, 
 - iPhone/iPad tiada gesaan pemasangan: guna Safari › Kongsi › **Tambah ke Skrin Utama** (panduan ada dalam aplikasi).
 - Apabila menambah kelompok baharu: fail baharu dalam `data/index.js` dicache secara automatik, tetapi **tukar `VERSI` di `sw.js`** (contoh `'K6-1'`) supaya peranti pengguna memuat turun versi baharu.
 - Peta Leaflet dan fon Google memerlukan talian untuk tile/fon; selebihnya berfungsi tanpa talian.
+
+## Tanda Buku
+- Kod: `js/tanda.js`; halaman `#/tanda`. Data dalam localStorage (`sirah-rahiq-v1`, medan `tanda`). Eksport/import ialah fail `tanda-buku-sirah.json` (format `sirah-tanda-buku`, versi 1).
+- ID perenggan stabil (unit + cincang teks), jadi tidak rosak apabila huraian ditambah baik. Jika teks sesuatu perenggan diubah banyak, tanda itu jatuh kembali kepada kedudukan (i, j) asal.

@@ -46,6 +46,7 @@
         case 'glosari': S.views.glosari(main); break;
         case 'kuiz': S.views.kuizGabungan(main); break;
         case 'cari': S.views.cari(main, b || ''); break;
+        case 'tanda': S.views.tanda(main, b); break;
         case 'tentang': S.views.tentang(main); break;
         default: S.views.utama(main);
       }

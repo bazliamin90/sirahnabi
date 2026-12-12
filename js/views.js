@@ -4,6 +4,7 @@
   const S = window.SIRAH;
   const esc = S.esc, hlm = S.hlm;
   const V = (S.views = {});
+  V.tanda = (el, t) => S.tanda.halaman(el, t);
 
   function setFasa(id) { document.body.setAttribute('data-fasa', id || 'F1'); }
   function fasaCtx(id) { return `data-fasa="${esc(id)}"`; }
@@ -40,9 +41,10 @@
       <div class="card" style="margin-top:14px">
         <div class="row"><b>Kemajuan bacaan anda</b><span class="spacer"></span><span class="small muted">${dibaca} / ${jumlah} bab ditanda sudah baca · ${ada.length} bab tersedia</span></div>
         <div class="row" style="margin-top:10px">
-          <a class="btn primary" href="#/bab">Senarai bab</a><a class="btn" href="#/peta">Peta Besar</a><a class="btn" href="#/kuiz">Kuiz gabungan</a>
+          <a class="btn primary" href="#/bab">Senarai bab</a><a class="btn" href="#/tanda">Tanda Buku</a><a class="btn" href="#/peta">Peta Besar</a><a class="btn" href="#/kuiz">Kuiz gabungan</a>
         </div>
       </div>
+      ${S.tanda.kadUtama()}
       <h2>Garis Masa Sirah</h2>
       <p class="muted small">Peristiwa utama mengikut fasa. Klik satu peristiwa untuk membaca huraiannya dalam bab berkaitan. Garis masa ini akan bertambah apabila setiap kelompok bab ditambah.</p>
       ${tl}`;
@@ -57,10 +59,10 @@
         return `<section ${fasaCtx(f.id)}><h2 class="row">${S.art.ikonFasa(f.id).replace('class="ic"', 'class="ic" width="34" height="34"')} ${esc(f.nama)}</h2>
           <div class="grid">${us.map(u => {
             const ada = !!S.units[u.id];
-            return `<a class="card unit-card ${ada ? '' : 'kunci'}" href="#/u/${u.id}" ${fasaCtx(f.id)}>
+            return `<div class="unit-wrap" ${fasaCtx(f.id)}>${ada ? S.tanda.butangBab(u.id, 'pita-kad') : ''}<a class="card unit-card ${ada ? '' : 'kunci'}" href="#/u/${u.id}" ${fasaCtx(f.id)}>
               <span class="num">${u.id.toUpperCase()} · hlm. ${esc(u.hlm)} · Kelompok ${esc(u.kelompok)}</span>
               <h3>${esc(u.tajuk)}</h3>
-              <span class="small">${ada ? (S.sudahBaca(u.id) ? '<span class="tick">✓ Sudah baca</span>' : '<span class="muted">Belum dibaca</span>') : '<span class="muted">Akan datang</span>'}</span></a>`;
+              <span class="small">${ada ? (S.sudahBaca(u.id) ? '<span class="tick">✓ Sudah baca</span>' : '<span class="muted">Belum dibaca</span>') : '<span class="muted">Akan datang</span>'}</span></a></div>`;
           }).join('')}</div></section>`;
       }).join('');
   };
@@ -92,7 +94,7 @@
         <div class="crumbs">${esc(f.nama)} · ${esc(u.bab)} · ${id.toUpperCase()}</div>
         <h1>${esc(u.tajuk)}</h1>
         <div class="row"><span class="pill">Halaman ${esc(u.hlm[0])}–${esc(u.hlm[1])}</span><span class="spacer"></span>
-          <button class="btn ${baca ? 'done' : 'primary'}" id="btnBaca">${baca ? '✓ Sudah baca' : 'Tandakan sudah baca'}</button></div>
+          ${S.tanda.butangBab(id, 'pita-kepala')}<button class="btn ${baca ? 'done' : 'primary'}" id="btnBaca">${baca ? '✓ Sudah baca' : 'Tandakan sudah baca'}</button></div>
         <div class="deco">${S.art.ikonFasa(u.fasa).replace('class="ic"', 'class="ic" width="150" height="150"')}</div>
       </div>
       <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${n}</button>`).join('')}</div>
@@ -119,9 +121,14 @@
         p.innerHTML = `<div class="card huraian"><h2 style="margin-top:0">Huraian Penuh</h2>
           <p class="small muted">Penceritaan semula isi bab ini dalam Bahasa Melayu, mengikut susunan buku. Ia bukan terjemahan perkataan demi perkataan; semak halaman yang dinyatakan untuk teks asal.</p>
           <nav class="huraian-toc">${h.map((b, i) => `<a href="#" data-i="${i}">${esc(b.tajuk)}</a>`).join('')}</nav>
-          ${h.map((b, i) => `<section id="hr-${i}"><h3>${esc(b.tajuk)} <span class="hlm">hlm. ${esc(b.hlm)}</span></h3>${b.perenggan.map(x => `<p>${esc(x.teks)} ${hlm(x.hlm)}</p>`).join('')}</section>`).join('')}</div>`;
+          ${h.map((b, i) => `<section id="hr-${i}"><h3>${esc(b.tajuk)} <span class="hlm">hlm. ${esc(b.hlm)}</span></h3>${b.perenggan.map((x, j) => `<p data-pid="${esc(S.tanda.pid(u.id, x.teks))}" data-i="${i}" data-j="${j}" data-hlm="${esc(x.hlm)}"><span class="teks-p">${esc(x.teks)}</span> ${hlm(x.hlm)}${S.tanda.butangPara(u.id, i, j, x.teks, x.hlm)}</p>`).join('')}</section>`).join('')}</div>`;
+        S.tanda.jejak(u.id, p);
         p.querySelectorAll('.huraian-toc a').forEach(a => a.onclick = e => { e.preventDefault(); p.querySelector('#hr-' + a.dataset.i).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-        if (sasaran) {
+        if (sasaran && /^p:/.test(sasaran)) {
+          const ps = p.querySelectorAll('p[data-pid]'); let sas = null;
+          ps.forEach(q => { if (q.dataset.pid === sasaran.slice(2)) sas = q; });
+          if (sas) { sas.classList.add('sorot'); setTimeout(() => sas.scrollIntoView({ block: 'center' }), 60); }
+        } else if (sasaran) {
           /* Dari garis masa laman utama: lompat ke perenggan yang paling sepadan dengan peristiwa itu */
           const julat = t => { const m = String(t).match(/\d+/g) || []; return [+m[0], +(m[m.length - 1] || m[0])]; };
           const ev = /^m\d+$/.test(sasaran) ? (u.garisMasa || [])[+sasaran.slice(1)] : null;
