@@ -437,9 +437,14 @@
       <h3>Pasang pada peranti anda</h3>
       <p>Aplikasi ini boleh dipasang pada skrin utama telefon, tablet atau komputer dan dibaca tanpa talian. <button class="btn" type="button" data-pasang hidden>Pasang Aplikasi</button></p>
       <p class="small muted">Jika butang tiada, aplikasi mungkin sudah dipasang, atau pelayar anda tidak menyokongnya. Pada iPhone dan iPad, gunakan Safari: Kongsi › Tambah ke Skrin Utama.</p>
+      <h3>Kunci potret</h3>
+      <p><button class="btn" type="button" data-kunci aria-pressed="false" hidden><span class="label-kunci">Kunci potret: mati</span></button></p>
+      <p class="small muted" data-kunci-info>Menetapkan skrin kekal dalam mod potret (menegak) semasa membaca. Pada pelayar yang belum dipasang, kunci ini memerlukan mod skrin penuh. Pilihan anda disimpan pada peranti ini.</p>
+      <p class="small muted" data-petunjuk-ios hidden>Pelayar atau peranti anda (contohnya iPhone dan iPad) tidak membenarkan aplikasi mengunci orientasi. Gunakan <b>Kunci Orientasi Potret</b> (<i>Portrait Orientation Lock</i>) pada Pusat Kawalan peranti anda.</p>
       <h3>Kemajuan kandungan</h3>
       <ul>${S.index.kelompok.map(k => `<li>${k.siap ? '✅' : '⬜'} Kelompok ${esc(k.id)}: hlm. ${esc(k.hlm)}</li>`).join('')}</ul>
       <h3>Data anda</h3><p>Tanda "sudah baca" dan skor kuiz disimpan dalam pelayar anda sahaja. <button class="btn" id="reset">Padam data kemajuan</button></p></div>`;
+    if (S.segarPwa) S.segarPwa();
     el.querySelector('#reset').onclick = () => { if (confirm('Padam semua tanda sudah baca dan skor kuiz?')) { S.store.set('baca', {}); S.store.set('skor', {}); V.tentang(el); } };
   };
 })();

@@ -322,3 +322,10 @@ mark{background:#ffe08a;color:inherit;padding:0 2px}
 .tanda-senarai{list-style:none;margin:0;padding:0}.tanda-senarai li{padding:8px 0;border-top:1px dashed var(--line);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .tanda-senarai li:first-child{border-top:0}.tanda-teks{flex:1 1 60%;color:var(--ink)}
 .btn.kecil{min-height:32px;padding:3px 10px;font-size:.8rem}
+
+/* Kunci potret */
+#btnKunci[aria-pressed="true"]{background:var(--emas);color:#2b2218}
+#btnKunci[hidden]{display:none}
+.nota-kunci{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);padding:10px 14px;background:var(--card);color:var(--ink);border:3px solid var(--sempadan);box-shadow:var(--bayang);font-size:.9rem}
+.nota-kunci[hidden]{display:none}
+[data-kunci][hidden],[data-petunjuk-ios][hidden]{display:none}

@@ -47,4 +47,75 @@
   kemasKiniButang();
   /* Butang pada halaman Tentang dibina kemudian oleh views.js, jadi semak semula apabila laluan bertukar */
   window.addEventListener('hashchange', () => setTimeout(kemasKiniButang, 50));
+
+  /* ---------- Kunci potret ---------- */
+  const so = window.screen && window.screen.orientation;
+  const sokong = !!(so && typeof so.lock === 'function') && !ios();
+  const nota = document.getElementById('notaKunci');
+  let diKunci = false, masukSkrinPenuh = false;
+  const mahu = () => !!window.SIRAH.store.get('kunciPotret', false);
+
+  function beritahu(t) {
+    if (!nota) return;
+    nota.textContent = t; nota.hidden = false;
+    clearTimeout(beritahu.m); beritahu.m = setTimeout(() => { nota.hidden = true; }, 6000);
+  }
+
+  function segarKunci() {
+    document.querySelectorAll('[data-kunci]').forEach(b => {
+      b.hidden = !sokong;
+      b.setAttribute('aria-pressed', diKunci);
+      const l = b.querySelector('.label-kunci'); if (l) l.textContent = diKunci ? 'Kunci potret: hidup' : 'Kunci potret: mati';
+      b.title = diKunci ? 'Matikan kunci potret' : 'Kunci skrin kepada mod potret';
+    });
+    document.querySelectorAll('[data-petunjuk-ios]').forEach(h => { h.hidden = sokong; });
+  }
+
+  async function kunci() {
+    try {
+      if (!mandiri() && !document.fullscreenElement) {
+        if (!document.documentElement.requestFullscreen) throw new Error('fs');
+        await document.documentElement.requestFullscreen();
+        masukSkrinPenuh = true;
+      }
+      await so.lock('portrait');
+      diKunci = true; window.SIRAH.store.set('kunciPotret', true);
+    } catch (e) {
+      diKunci = false; window.SIRAH.store.set('kunciPotret', false);
+      if (masukSkrinPenuh && document.fullscreenElement) { try { await document.exitFullscreen(); } catch (x) { /* abaikan */ } }
+      masukSkrinPenuh = false;
+      beritahu('Pelayar anda tidak membenarkan kunci potret. Cuba pasang aplikasi ini dahulu, atau gunakan kunci putaran pada peranti anda.');
+    }
+    segarKunci();
+  }
+
+  async function bukaKunci() {
+    try { so.unlock(); } catch (e) { /* abaikan */ }
+    diKunci = false; window.SIRAH.store.set('kunciPotret', false);
+    if (masukSkrinPenuh && document.fullscreenElement) { try { await document.exitFullscreen(); } catch (e) { /* abaikan */ } }
+    masukSkrinPenuh = false; segarKunci();
+  }
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-kunci]') || !sokong) return;
+    e.preventDefault(); diKunci ? bukaKunci() : kunci();
+  });
+
+  /* Keluar skrin penuh secara manual melepaskan kunci pada pelayar bukan terpasang */
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && diKunci && !mandiri()) {
+      diKunci = false; window.SIRAH.store.set('kunciPotret', false); masukSkrinPenuh = false; segarKunci();
+      beritahu('Kunci potret dimatikan kerana skrin penuh ditutup.');
+    }
+  });
+
+  /* Pilihan tersimpan: guna semula pada ketukan pertama (skrin penuh memerlukan gerak isyarat pengguna); dalam aplikasi terpasang cuba terus */
+  if (sokong && mahu()) {
+    if (mandiri()) { so.lock('portrait').then(() => { diKunci = true; segarKunci(); }).catch(() => {}); }
+    else document.addEventListener('click', function sekali(e) { document.removeEventListener('click', sekali, true); if (!e.target.closest('[data-kunci]') && mahu() && !diKunci) kunci(); }, true);
+  }
+
+  segarKunci();
+  window.SIRAH.segarPwa = () => { kemasKiniButang(); segarKunci(); };
+  window.addEventListener('hashchange', () => setTimeout(segarKunci, 50));
 })();
