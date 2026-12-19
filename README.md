@@ -51,7 +51,7 @@ Peta © penyumbang OpenStreetMap, dipaparkan dengan Leaflet. Fon Amiri, Nunito, 
 - Aplikasi ini boleh dipasang pada peranti (butang **Pasang Aplikasi** di bar atas, juga di halaman Tentang) dan boleh dibaca tanpa talian.
 - Perlu dihoskan melalui **https** (GitHub Pages memenuhi syarat ini). Semua laluan relatif, jadi sah dalam subfolder seperti `https://nama.github.io/repo/`.
 - iPhone/iPad tiada gesaan pemasangan: guna Safari › Kongsi › **Tambah ke Skrin Utama** (panduan ada dalam aplikasi).
-- Apabila menambah kelompok baharu: fail baharu dalam `data/index.js` dicache secara automatik, tetapi **tukar `VERSI` di `sw.js`** (contoh `'K6-1'`) supaya peranti pengguna memuat turun versi baharu.
+- Apabila menambah kelompok baharu: fail baharu dalam `data/index.js` dicache secara automatik, tetapi **tukar `VERSI` di `sw.js`** (contoh `'K7-1'`) supaya peranti pengguna memuat turun versi baharu.
 - Peta Leaflet dan fon Google memerlukan talian untuk tile/fon; selebihnya berfungsi tanpa talian.
 
 ## Tanda Buku

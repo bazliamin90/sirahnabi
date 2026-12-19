@@ -1,8 +1,8 @@
 /* sw.js: service worker untuk kegunaan tanpa talian.
    Senarai fail yang dicache dibina SECARA AUTOMATIK daripada data/index.js (semua unit yang ada "fail" dan "huraian"),
    jadi tidak perlu disunting apabila kelompok baharu ditambah.
-   Yang perlu dilakukan setiap kali menambah kelompok: tukar VERSI di bawah (contoh 'K6') supaya peranti memuat turun bahan baharu. */
-const VERSI = 'K5-3';
+   Yang perlu dilakukan setiap kali menambah kelompok: tukar VERSI di bawah (contoh 'K7') supaya peranti memuat turun bahan baharu. */
+const VERSI = 'K7-1';
 const CACHE = 'sirah-rahiq-' + VERSI;
 
 /* Fail teras (relatif kepada lokasi sw.js, jadi berfungsi dalam subfolder GitHub Pages) */
